@@ -1,7 +1,7 @@
 'use strict';
 const E=Aegis,$=id=>document.getElementById(id),money=n=>'$'+(n/1e6).toFixed(4),tag=d=>`<span class="tag ${d}">${d}</span>`;
 let w=E.wallet(E.baseline),events=[],pending=null;
-function loadDemo(){const d=AegisDemo.seed();w=d.wallets;events=d.events;pending=d.pending;render(events.at(-1));}
+function loadDemo(){try{const d=AegisDemo.seed();w=d.wallets;events=d.events;pending=d.pending;render(events.at(-1));}catch(err){$('decision').textContent='Demo initialization failed: '+err.message;console.error(err);}}
 $('seedDemo').onclick=loadDemo;
 $('scenario').innerHTML=E.scenarios.map((s,i)=>`<option value="${i}">${s.name}</option>`).join('');
 function selected(){return E.scenarios[Number($('scenario').value)];}
