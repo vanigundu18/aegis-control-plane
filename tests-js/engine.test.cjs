@@ -1,0 +1,11 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const E=require('../docs/engine.js');
+for(const s of E.scenarios)test(s.name,()=>assert.equal(E.run(s,E.baseline,E.wallet(E.baseline)).decision,s.expected));
+test('settlement releases unused reservation',()=>{const w=E.wallet(E.baseline);const e=E.run(E.scenarios[0],E.baseline,w);assert.equal(e.actual,800);assert.equal(e.refund,200);assert.equal(w.support.reserved,0);assert.equal(w.support.spent,800)});
+test('sequential exhaustion denies and does not debit',()=>{const w=E.wallet(E.baseline);let r=E.scenarios[7];for(let i=0;i<4;i++)assert.equal(E.run(r,E.baseline,w).decision,'ALLOW');assert.equal(E.run(r,E.baseline,w).decision,'DENY');assert.equal(w.finance.spent,80000)});
+test('review does not charge',()=>{const w=E.wallet(E.baseline);assert.equal(E.run(E.scenarios[4],E.baseline,w).actual,0);assert.equal(w.finance.spent,0)});
+test('approval rechecks budget',()=>{const w=E.wallet(E.baseline);w.finance.spent=99000;assert.equal(E.run({...E.scenarios[4],approved:true},E.baseline,w).decision,'DENY')});
+test('candidate removes one direct grant',()=>assert.equal(E.exposure(E.baseline).length-E.exposure(E.optimized).length,1));
+test('candidate reroutes simple premium call',()=>{const e=E.run(E.scenarios[8],E.optimized,E.wallet(E.optimized));assert.equal(e.tool,'flash');assert.equal(e.cost,2000)});
+test('invalid units rejected',()=>assert.equal(E.run({...E.scenarios[0],units:-1},E.baseline,E.wallet(E.baseline)).decision,'DENY'));
+test('replay deterministic and non-mutating',()=>assert.deepEqual(E.replay(E.optimized),E.replay(E.optimized)));
+test('unknown prototype property denied',()=>assert.equal(E.run({...E.scenarios[0],agent:'constructor'},E.baseline,E.wallet(E.baseline)).decision,'DENY'));
