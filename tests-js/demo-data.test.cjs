@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const E=require('../docs/engine.js');const D=require('../docs/demo-data.js');
+test('mock activity is deterministic',()=>assert.deepEqual(D.seed(),D.seed()));
+test('wallets reconcile to computed events',()=>{const d=D.seed();for(const [agent,w] of Object.entries(d.wallets)){assert.equal(w.spent,d.events.filter(e=>e.request.agent===agent).reduce((s,e)=>s+e.actual,0));assert.ok(w.spent<=w.limit);assert.equal(w.reserved,0)}});
+test('demo has allowed denied and pending actions',()=>{const d=D.seed();assert.equal(d.events.length,20);for(const decision of ['ALLOW','DENY','REVIEW'])assert.ok(d.events.some(e=>e.decision===decision));assert.equal(d.pending.tool,'payment');assert.equal(E.run({...d.pending,approved:true},E.baseline,d.wallets).decision,'ALLOW')});

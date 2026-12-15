@@ -10,3 +10,5 @@ jobs:
           node-version: '22'
       - run: node --test tests-js/*.cjs
       - run: node --check docs/ui.js
+      - run: node --check docs/evidence-ui.js
+      - run: node --check docs/evidence.js

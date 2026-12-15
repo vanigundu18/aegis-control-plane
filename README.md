@@ -46,3 +46,33 @@ Preview: `python3 -m http.server 8080 --directory docs` then visit http://localh
 
 ### Publish the static demo for free
 After pushing the repository, open GitHub Settings → Pages → Build and deployment → Deploy from a branch → main → /docs → Save. Do not deploy the unauthenticated Python backend. The expected URL for repository owner vanigundu18 is https://vanigundu18.github.io/aegis-control-plane/; verify it in a signed-out browser before sharing. Alternatively, use Firebase Hosting on Spark with the included firebase.json (`firebase login`, `firebase use --add`, `firebase deploy --only hosting`). Quotas apply. Do not enable paid services.
+
+## Version 3 — evidence-driven reviewer lab
+
+Open **06 Evidence & FinOps** on the public site. The module adds five curated NVD references, abstract policy fixtures run through the existing engine, and a token-priced budget stress test with JSON evidence export. No external requests or credentials are needed. Public references are a snapshot reviewed December 14, 2026, not a live feed.
+
+- Pricing: https://cloud.google.com/model-garden/pricing — Gemini 4 standard global uncached text rates, snapshot December 14, 2026; per million input/output tokens: Hydrogen $1.50/$7.50, Neon $3/$15, Carbon and Argon $4/$20. Demo caps input and output counts at 200k each; this is not a provider context limit. Output includes reasoning. Other charges excluded.
+- Risk taxonomy: https://genai.owasp.org/top-10-for-agentic-applications-2026/ and https://genai.owasp.org/llm2026/llm062026-unbounded-consumption/ . Labels in the application are informal analyst mappings, not certification.
+- NVD records: https://nvd.nist.gov/vuln/detail/CVE-2026-30856 ; https://nvd.nist.gov/vuln/detail/CVE-2025-71427 ; https://nvd.nist.gov/vuln/detail/CVE-2025-9611 ; https://nvd.nist.gov/vuln/detail/CVE-2026-76286 ; https://nvd.nist.gov/vuln/detail/CVE-2025-66336 . No exploit payloads are executed. The last case uses the candidate policy rather than baseline; production needs query validation independently of authorization.
+
+### Reproduce reviewer results
+
+Run `node --test tests-js/*.cjs` (35 tests), `python -m unittest discover -s tests -v` (7 tests). Default stress workload: 1,000 hypothetical workflows, three calls each, 4,000 input and 1,000 output tokens per call. Carbon demand $108; Neon demand $81; a $5 wallet admits 61 workflows at $4.941 projected cost. Routing-only difference $27, blocked demand $76.059; denied work is not cost optimization and equivalent model quality is not established. Integer microdollars round up each call. Workflows are admitted atomically in the arithmetic simulation, not executed. Adjust the maximum calls to two to see all three-call workflows rejected. Export the report for review.
+
+### Reviewer walkthrough
+1. Runtime lab: legitimate lookup, unauthorized access, approval and wallet denial.
+2. Digital twin: review newly denied legitimate workflows, not just cost reduction.
+3. Evidence & FinOps: open an NVD citation, explain abstract mitigation and its limits, change budget and execution limits, export JSON.
+4. Evaluation: run original policy fixtures. The new nine tests are separately reproducible in Node. All test counts are regression coverage, not real-world accuracy.
+
+The static UI is not a security enforcement boundary; no live LLM or cloud billing data is ingested. The Python reference implementation remains local-only. Production integration would require server-side identity binding, actual usage reconciliation, authenticated approval, durable atomic reservations and model quality evaluation. No claim of customer savings, exploit prevention or compliance is made.
+
+## Gemini 4 routing policy (v4)
+The evidence lab models Carbon/Argon → Neon and Neon → Hydrogen as hypothetical cost alternatives, not validated quality-equivalent routes. No inference is performed. Model selection guidance: https://docs.cloud.google.com/gemini/platform/models/gemini/choosing-a-model . Rates exclude caching, priority, regional uplifts and other charges.
+
+## Orchestrator Studio (v5)
+Dependency-aware synthetic enterprise workflow, shared wallet reservation, policy gates, deterministic evidence report and export. See [architecture and demo guide](ORCHESTRATION.md). No live Antigravity, Gemini agent, ADK or Agent Platform integration is claimed for this module.
+
+## V5.1 — Reviewer workspace
+
+The public runtime lab opens with 20 fictional activity records from Northwind Services. Every record is replayed through the deterministic runtime engine, so the dashboard counts, decisions and wallet balances reconcile with the audit ledger. The last action is a pending simulated payment approval. Use **Approve pending action**, **Reset session**, or **Reload mock activity** to explore. All timestamps, identities and records are fictional; there is no live telemetry or real billing. The seven modules from v5 remain available. Run `node --test tests-js/*.cjs` and `python3 -m unittest discover -s tests -v` to reproduce tests.
